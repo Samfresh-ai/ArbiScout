@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f1f2ea;
-  --foreground: #111827;
-  --font-brand-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-brand-mono: "IBM Plex Mono", "SFMono-Regular", "SF Mono", monospace;
+  --background: #06101d;
+  --foreground: #f7fbff;
+  --surface: rgba(9, 20, 36, 0.78);
+  --surface-strong: rgba(6, 14, 27, 0.9);
+  --border: rgba(255, 255, 255, 0.1);
+  --font-brand-sans: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-brand-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
 }
 
 @theme inline {
@@ -20,70 +23,85 @@
 
 html {
   background:
-    radial-gradient(circle at top, rgba(15, 118, 110, 0.12), transparent 28%),
-    linear-gradient(180deg, #f6f7f1 0%, #eef1ea 100%);
+    radial-gradient(circle at 14% 18%, rgba(125, 211, 252, 0.16), transparent 22%),
+    radial-gradient(circle at 84% 12%, rgba(253, 224, 71, 0.1), transparent 18%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.08), transparent 30%),
+    linear-gradient(180deg, #040b15 0%, #06101d 48%, #030913 100%);
 }
 
 body {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 40%),
-    var(--background);
-  color: var(--foreground);
-  font-family: var(--font-brand-sans);
   min-height: 100vh;
+  color: var(--foreground);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 22%),
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 20%),
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.06), transparent 18%),
+    var(--background);
+  font-family: var(--font-brand-sans);
 }
 
 ::selection {
-  background: rgba(15, 118, 110, 0.18);
+  background: rgba(125, 211, 252, 0.22);
 }
 
-.agent-grid {
-  display: grid;
-  gap: 1.5rem;
+.hero-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%),
+    linear-gradient(135deg, rgba(7, 17, 31, 0.92), rgba(5, 13, 25, 0.86));
+  border: 1px solid var(--border);
+  box-shadow:
+    0 30px 100px rgba(2, 8, 23, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
 }
 
-.card-grid {
-  display: grid;
-  gap: 1.25rem;
+.hero-glow {
+  background:
+    radial-gradient(circle at top left, rgba(125, 211, 252, 0.18), transparent 26%),
+    radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.14), transparent 18%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 40%, rgba(255, 255, 255, 0.02));
 }
 
-.scan-beam {
+.glass-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%),
+    var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 20px 60px rgba(2, 8, 23, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+}
+
+.agent-active {
   position: relative;
   overflow: hidden;
 }
 
-.scan-beam::after {
+.agent-active::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     120deg,
     transparent 0%,
-    rgba(125, 211, 252, 0.08) 45%,
-    rgba(125, 211, 252, 0.22) 50%,
+    rgba(125, 211, 252, 0.04) 40%,
+    rgba(125, 211, 252, 0.18) 50%,
     transparent 100%
   );
-  animation: scan-beam 1.25s linear infinite;
+  animation: investigator-scan 1.25s linear infinite;
 }
 
-@keyframes scan-beam {
+.status-bar {
+  transition: width 450ms ease;
+}
+
+@keyframes investigator-scan {
   from {
     transform: translateX(-100%);
   }
 
   to {
     transform: translateX(100%);
-  }
-}
-
-@media (min-width: 80rem) {
-  .agent-grid {
-    grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 64rem) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

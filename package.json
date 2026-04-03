@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview:start": "node scripts/run-preview.js",
+    "preview:stop": "node scripts/stop-preview.js"
   },
   "dependencies": {
     "next": "16.2.2",

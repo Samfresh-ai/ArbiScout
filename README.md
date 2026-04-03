@@ -1,58 +1,41 @@
 # ArbiScout
 
-ArbiScout is an Arbitrum wallet intelligence and safety agent. It inspects wallet state, summarizes balances and recent activity, flags suspicious patterns, classifies likely behavior, and recommends safer or smarter next actions in a verdict-first report.
+ArbiScout is an Arbitrum wallet intelligence, safety, and behavior-aware recommendation agent.
 
-## What it does
+It reads a wallet like an active investigation instead of a flat analytics panel: lock the target, run the scan, surface findings, assign the behavior class, open trade lanes, and close with a caution tied to actual evidence.
 
-ArbiScout is built to help agents and users understand what an Arbitrum wallet has been doing before taking action.
+## Product flow
 
-Core output includes:
-- wallet summary
-- notable holdings
-- recent activity scan
-- suspicious activity and risk flags
+ArbiScout is structured as a staged wallet read:
+
+1. target wallet / mission
+2. active scan progression
+3. emerging findings
+4. final verdict
+5. suggested actions / trade lane
+6. caution / safety note
+
+The goal is to make wallet analysis feel agentic and interpretable without pretending to run heavyweight chain infrastructure in the interface layer.
+
+## Core outputs
+
+- wallet mission setup and scan trace
+- surfaced findings during the scan
 - behavior archetype classification
-- recommended next actions
-- caution notes where relevant
+- evidence behind the class assignment
+- risk posture and warning logic
+- recommendation lanes for the next move
+- final caution note with a clear failure mode
 
-## Product behavior
+## Included demo archetypes
 
-ArbiScout behaves like a wallet investigator, not a block explorer wrapper.
+The product currently ships with three demo wallet archetypes:
 
-Its reporting flow is intentionally structured around:
-1. Read wallet
-2. Inspect activity
-3. Classify behavior
-4. Flag risk
-5. Recommend action
+- perps-driven operator
+- meme rotation wallet
+- prediction-market style book
 
-The goal is not to dump raw data. The goal is to produce a useful, agent-style interpretation layer.
-
-## Included report styles
-
-The current product flow supports multiple wallet behavior patterns, including:
-- perps-driven wallets
-- meme rotation wallets
-- event-book / prediction-market style wallets
-
-These profiles are used to drive the verdict, risk framing, behavior classification, and recommendation layer.
-
-## Why it matters
-
-Most wallet tools stop at balances and transaction lists.
-
-ArbiScout adds:
-- behavior interpretation
-- risk-aware analysis
-- action-oriented recommendations
-- agent-style reasoning traces
-
-This makes it useful for:
-- operators
-- analysts
-- wallet-aware agents
-- protocol teams
-- builders experimenting with onchain agent workflows
+Each archetype has its own verdict, discoveries, evidence notes, risk framing, and recommended trade lanes.
 
 ## Local development
 
@@ -61,11 +44,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open:
-
-```bash
-http://localhost:3000
-```
+Open `http://localhost:3000`.
 
 ## Build
 
@@ -79,10 +58,9 @@ pnpm build
 - React 19
 - Tailwind CSS 4
 
-## Next product steps
+## Near-term product direction
 
-Planned evolution includes:
 - deeper Arbitrum wallet reads
-- stronger protocol-aware decoding
-- richer suspicious activity heuristics
-- reusable API/service surfaces for agents and automation
+- richer protocol-aware decoding
+- stronger behavior evidence and caution heuristics
+- reusable agent and API surfaces for wallet-aware workflows
